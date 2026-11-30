@@ -8,7 +8,6 @@ def make_poly_kernel(C= 0,d=2):
     
     return lambda X, Z: poly_kernel(X, Z, C, d)
 
-
 class Kernel_trick:
     def __init__(self, kernel_fn, learning_rate=1.0, epochs=500):
         self.kernel_fn = kernel_fn
@@ -20,7 +19,6 @@ class Kernel_trick:
 
     def kernel_matrix(self,X,Z):
         return self.kernel_fn(X,Z)
-
 
     def fit(self,X,y):
         X = np.asarray(X, dtype=float)
