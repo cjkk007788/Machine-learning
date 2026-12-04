@@ -39,6 +39,7 @@ class BinomialGlM:
 
             self.beta -= d_beta*self.learning_rate
             self.bias -= d_bias*self.learning_rate
+            
     def predict_proba(self, X):
         # 성공 확률 p 반환
         eta = np.dot(X, self.beta) + self.bias

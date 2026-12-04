@@ -1,3 +1,5 @@
+import numpy as np
+
 class MultiGaussian:
     def __init__(self, X):
         self.X = np.asarray(X, dtype=float)      # 리스트, 튜플 모두 OK

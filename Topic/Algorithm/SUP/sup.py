@@ -12,7 +12,6 @@ class SUV:
         self.kernel_fn = kernel_fn
         self.C = C
         self.tol = tol
-        ## 이게 뭐지?
 
         self.max_passes = max_passes
 
@@ -29,7 +28,7 @@ class SUV:
             raise ValueError("y must contain only -1 and +1")
 
         # Kernel matrix: N x N
-        K = self.kernel_matrix(X, X)
+        K = self.kernel_fn(X, X)
 
         alpha = np.zeros(N)
         b = 0.0
@@ -37,6 +36,7 @@ class SUV:
         passes = 0
 
         # SMO outer loop
+
         while passes < self.max_passes:
 
             num_changed = 0
@@ -51,9 +51,10 @@ class SUV:
                     # Current decision values and errors
                     f = (alpha * y) @ K + b
 
+                    #업데이트 전 오류
                     E_i = f[i] - y[i]
                     E_j = f[j] - y[j]
-
+                    
                     margin_i = y[i] * f[i]
 
                     # KKT violation check
@@ -99,7 +100,6 @@ class SUV:
 
                     # Kernel representation of v
                     S = (alpha[mask] * y[mask]) @ K[mask]
-
                     v = zeta * K[i] + S
 
                     # Eta
